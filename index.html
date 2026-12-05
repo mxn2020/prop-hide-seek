@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Prop Hide and Seek</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="top"></div>
+    <p id="hint"></p>
+    <p id="flash" hidden></p>
+    <div id="stick" aria-label="Move">
+      <div id="nub"></div>
+    </div>
+    <button id="hide" type="button">Hide</button>
+    <div id="result" hidden>
+      <div id="card">
+        <h2 id="result-title"></h2>
+        <p id="result-score"></p>
+        <button id="again" type="button">Play again</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

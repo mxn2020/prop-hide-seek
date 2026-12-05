@@ -1,0 +1,15 @@
+{
+  "lives": "Lives",
+  "pass": "Pass",
+  "time": "Time",
+  "best": "Best",
+  "hint": "WASD or the stick moves. Drag to look. E, Space, or Hide copies the nearest box. Hold still when the seeker looks.",
+  "hide": "Hide",
+  "again": "Play again",
+  "won": "You lasted three passes",
+  "lost": "The seeker spotted you",
+  "score": "Time survived",
+  "spotted": "Spotted",
+  "hidden": "Disguised — hold still",
+  "tooFar": "Get closer to a box"
+}

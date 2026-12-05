@@ -1,0 +1,53 @@
+{
+  "palette": {
+    "sky": "#b9d4f2",
+    "floor": "#d8c4a0",
+    "wall": "#f4efe6",
+    "player": "#2f6fed",
+    "seeker": "#e23b4a",
+    "nose": "#121a2b"
+  },
+  "room": {
+    "half": 5.5,
+    "wall": 0.28,
+    "wallHeight": 0.85
+  },
+  "player": {
+    "speed": 4.4,
+    "radius": 0.32,
+    "lives": 3,
+    "startX": -1.6,
+    "startZ": -2.4
+  },
+  "seeker": {
+    "speed": 2.05,
+    "viewRange": 6.4,
+    "viewCos": 0.62,
+    "passes": 3,
+    "spotLock": 1.7,
+    "path": [
+      { "x": -2.7, "z": 2.7 },
+      { "x": 2.7, "z": 2.7 },
+      { "x": 2.7, "z": -2.7 },
+      { "x": -2.7, "z": -2.7 }
+    ]
+  },
+  "disguise": {
+    "range": 0.85
+  },
+  "camera": {
+    "distance": 6.6,
+    "height": 5.4,
+    "lookHeight": 0.6
+  },
+  "props": [
+    { "name": "Orange crate", "x": -4.2, "z": -4.2, "w": 1.2, "h": 1.05, "d": 1.2, "color": "#e07a2f" },
+    { "name": "Brown crate", "x": 4.15, "z": -3.9, "w": 1.15, "h": 0.9, "d": 1.05, "color": "#8a5a32" },
+    { "name": "Red chest", "x": 4.05, "z": 4.15, "w": 1.25, "h": 0.8, "d": 1.05, "color": "#c4473a" },
+    { "name": "Green crate", "x": -4.05, "z": 4.1, "w": 1.05, "h": 1.15, "d": 1.15, "color": "#2f8f55" },
+    { "name": "Tan carton", "x": 0.1, "z": -4.45, "w": 1.35, "h": 0.7, "d": 0.85, "color": "#e4c27a" },
+    { "name": "Gray locker", "x": -4.55, "z": 0.15, "w": 0.75, "h": 1.45, "d": 0.8, "color": "#8ea0b3" },
+    { "name": "Blue chest", "x": 4.45, "z": 0.35, "w": 1.0, "h": 1.0, "d": 1.05, "color": "#3d6fbf" },
+    { "name": "Yellow box", "x": 0.35, "z": 4.4, "w": 0.9, "h": 0.6, "d": 0.9, "color": "#e2c84a" }
+  ]
+}
