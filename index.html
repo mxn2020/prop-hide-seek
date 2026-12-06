@@ -9,12 +9,25 @@
   <body>
     <canvas id="view"></canvas>
     <div id="top"></div>
-    <p id="hint"></p>
+    <button id="mute" type="button">Sound</button>
+    <p id="hint" hidden></p>
     <p id="flash" hidden></p>
+    <p id="count" hidden></p>
     <div id="stick" aria-label="Move">
       <div id="nub"></div>
     </div>
     <button id="hide" type="button">Hide</button>
+    <div id="gate">
+      <div class="card">
+        <h2 id="gate-title"></h2>
+        <ol>
+          <li id="step1"></li>
+          <li id="step2"></li>
+          <li id="step3"></li>
+        </ol>
+        <button id="start" type="button">Start</button>
+      </div>
+    </div>
     <div id="result" hidden>
       <div id="card">
         <h2 id="result-title"></h2>

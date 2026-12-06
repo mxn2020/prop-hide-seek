@@ -8,6 +8,7 @@ import {
   Mesh,
 } from "three";
 import { config } from "../sim/config";
+import { tuning } from "../sim/difficulty";
 import { basisFromYaw } from "../sim/frame";
 import type { GameState } from "../sim/types";
 import { hex } from "./color";
@@ -18,6 +19,7 @@ export interface View {
   camera: PerspectiveCamera;
   player: Group;
   seeker: Group;
+  cone: Mesh;
   decoy: Mesh;
   decoyMat: MeshLambertMaterial;
   props: Mesh[];
@@ -60,6 +62,10 @@ export function sync(view: View, state: GameState): void {
   view.player.visible = !state.disguised && blink;
   view.seeker.position.set(state.seekerX, 0, state.seekerZ);
   view.seeker.rotation.y = -state.seekerYaw;
+  const tune = tuning(state.level);
+  const radius = Math.tan((tune.viewDeg * Math.PI) / 360) * tune.viewRange;
+  view.cone.scale.set(radius, tune.viewRange, radius);
+  view.cone.position.set(0, 1.22, -tune.viewRange / 2);
   paintDecoy(view, state);
 }
 

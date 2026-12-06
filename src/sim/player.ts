@@ -38,7 +38,7 @@ export function movePlayer(state: GameState, dt: number, control: Control, fwd: 
   state.propIndex = -1;
   const nx = mx / len;
   const nz = mz / len;
-  const speed = config.game.player.speed * dt;
+  const speed = config.difficulty.playerSpeed * dt;
   const next = collide(state.player.x + nx * speed, state.player.z + nz * speed);
   state.player.x = next.x;
   state.player.z = next.z;
@@ -53,7 +53,7 @@ function dead(value: number): number {
 }
 
 function nearestProp(x: number, z: number): number {
-  const range = config.game.disguise.range;
+  const range = config.difficulty.disguiseRange;
   let best = -1;
   let bestGap = range + 1;
   const props = config.game.props;

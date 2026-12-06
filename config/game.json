@@ -13,27 +13,17 @@
     "wallHeight": 0.85
   },
   "player": {
-    "speed": 4.4,
     "radius": 0.32,
-    "lives": 3,
     "startX": -1.6,
     "startZ": -2.4
   },
   "seeker": {
-    "speed": 2.05,
-    "viewRange": 6.4,
-    "viewCos": 0.62,
-    "passes": 3,
-    "spotLock": 1.7,
     "path": [
       { "x": -2.7, "z": 2.7 },
       { "x": 2.7, "z": 2.7 },
       { "x": 2.7, "z": -2.7 },
       { "x": -2.7, "z": -2.7 }
     ]
-  },
-  "disguise": {
-    "range": 0.85
   },
   "camera": {
     "distance": 6.6,
