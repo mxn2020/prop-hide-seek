@@ -2,9 +2,21 @@ import { SAVE_VERSION, type GameState, type SaveBlob } from "./types";
 
 const KEY = "prop-hide-seek";
 
+function store(): Storage | null {
+  try {
+    const box = globalThis.localStorage;
+    if (!box || typeof box.getItem !== "function" || typeof box.setItem !== "function") {
+      return null;
+    }
+    return box;
+  } catch {
+    return null;
+  }
+}
+
 export function loadBest(): number {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = store()?.getItem(KEY);
     if (!raw) {
       return 0;
     }
@@ -26,7 +38,11 @@ export function saveBest(best: number): void {
     version: SAVE_VERSION,
     best,
   };
-  localStorage.setItem(KEY, JSON.stringify(blob));
+  try {
+    store()?.setItem(KEY, JSON.stringify(blob));
+  } catch {
+    /* headless runs have no store */
+  }
 }
 
 export function bank(state: GameState): void {

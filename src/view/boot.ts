@@ -2,7 +2,9 @@ import {
   AmbientLight,
   BoxGeometry,
   Color,
+  ConeGeometry,
   DirectionalLight,
+  DoubleSide,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -35,6 +37,7 @@ export function makeView(canvas: HTMLCanvasElement): View {
   const props = addProps(scene);
   const player = addPlayer(scene);
   const seeker = addSeeker(scene);
+  const cone = addCone(seeker);
   const decoyMat = new MeshLambertMaterial({ color: 0xffffff });
   const decoy = new Mesh(new BoxGeometry(1, 1, 1), decoyMat);
   decoy.visible = false;
@@ -45,6 +48,7 @@ export function makeView(canvas: HTMLCanvasElement): View {
     camera,
     player,
     seeker,
+    cone,
     decoy,
     decoyMat,
     props,
@@ -77,6 +81,22 @@ function addProps(scene: Scene): Mesh[] {
     meshes.push(mesh);
   }
   return meshes;
+}
+
+function addCone(parent: Group): Mesh {
+  const mesh = new Mesh(
+    new ConeGeometry(1, 1, 18, 1, true),
+    new MeshBasicMaterial({
+      color: 0xf2c14d,
+      transparent: true,
+      opacity: 0.32,
+      depthWrite: false,
+      side: DoubleSide,
+    }),
+  );
+  mesh.rotation.x = Math.PI / 2;
+  parent.add(mesh);
+  return mesh;
 }
 
 function addPlayer(scene: Scene): Group {

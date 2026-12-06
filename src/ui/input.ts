@@ -33,6 +33,20 @@ export function bindInput(control: Control): void {
       control.restartPressed = true;
     });
   }
+  const start = document.querySelector("#start");
+  if (start instanceof HTMLButtonElement) {
+    start.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      control.startPressed = true;
+    });
+  }
+  const mute = document.querySelector("#mute");
+  if (mute instanceof HTMLButtonElement) {
+    mute.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      control.mutePressed = true;
+    });
+  }
 }
 
 export function sample(control: Control): void {
@@ -55,6 +69,9 @@ function onKeyDown(event: KeyboardEvent, control: Control): void {
   }
   if (event.code === "KeyE" || event.code === "Space") {
     control.disguisePressed = true;
+  }
+  if (event.code === "Enter") {
+    control.startPressed = true;
   }
   if (event.code === "KeyR") {
     control.restartPressed = true;

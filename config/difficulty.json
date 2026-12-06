@@ -1,0 +1,9 @@
+{
+  "playerSpeed": 4,
+  "disguiseRange": 1,
+  "levels": [
+    { "passes": 2, "speed": 2, "viewRange": 8, "viewDeg": 100, "safe": 5, "lives": 3, "spotLock": 1, "look": 1 },
+    { "passes": 3, "speed": 3, "viewRange": 8, "viewDeg": 110, "safe": 5, "lives": 3, "spotLock": 1, "look": 1 },
+    { "passes": 3, "speed": 4, "viewRange": 9, "viewDeg": 120, "safe": 5, "lives": 2, "spotLock": 1, "look": 1 }
+  ]
+}
